@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSecurity // Terminal_DiegoVegaTec</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos base en modo Oscuro Cyberpunk */
+        :root {
+            --bg-color: #0a0a12;
+            --bg-image: radial-gradient(circle at 50% 50%, #14142b 0%, #05050d 100%);
+            --card-bg: rgba(16, 16, 32, 0.65); /* Fondo transparente/lúcido */
+            --card-border: #00ffcc; /* Neón Cían */
+            --text-color: #00ffcc;
+            --text-secondary: #ff007f; /* Neón Magenta */
+            --title-color: #ffffff;
+            --accent-glow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+            --panel-blur: blur(12px);
+        }
+
+        /* Variación para Modo Claro Cyberpunk (Estilo "Matrix/Laboratorio Hacker") */
+        [data-theme="light"] {
+            --bg-color: #f0f4f8;
+            --bg-image: linear-gradient(135deg, #e0e8f5 0%, #f5f9ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.7); /* Fondo transparente claro */
+            --card-border: #7209b7; /* Violeta Eléctrico */
+            --text-color: #3f37c9;
+            --text-secondary: #f72585;
+            --title-color: #03045e;
+            --accent-glow: 0 0 8px rgba(114, 9, 183, 0.5);
+            --panel-blur: blur(10px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace; /* Tipografía retro-terminal */
+            transition: background 0.4s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: var(--bg-image);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Rejilla retro de fondo opcional (Efecto Cyberpunk) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 255, 204, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 255, 204, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            background: var(--card-bg);
+            backdrop-filter: var(--panel-blur);
+            -webkit-backdrop-filter: var(--panel-blur);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px dashed var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--accent-glow);
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--title-color);
+            text-shadow: var(--accent-glow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--text-secondary);
+            text-shadow: 0 0 10px var(--text-secondary);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-control {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--card-border);
+            color: var(--title-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 0px; /* Estilo cuadrado retro */
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            box-shadow: inset 0 0 5px var(--card-border);
+        }
+
+        .btn-control:hover {
+            background-color: var(--card-border);
+            color: #000 !important;
+            box-shadow: var(--accent-glow);
+        }
+
+        .btn-x {
+            border-color: var(--text-secondary);
+            color: var(--text-secondary);
+            box-shadow: inset 0 0 5px var(--text-secondary);
+        }
+        
+        .btn-x:hover {
+            background-color: var(--text-secondary);
+            color: #fff !important;
+            box-shadow: 0 0 15px var(--text-secondary);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border: 2px solid var(--card-border);
+            backdrop-filter: var(--panel-blur);
+            -webkit-backdrop-filter: var(--panel-blur);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--title-color);
+            margin-bottom: 1rem;
+            text-shadow: var(--accent-glow);
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--title-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: var(--panel-blur);
+            -webkit-backdrop-filter: var(--panel-blur);
+            padding: 2rem;
+            border-radius: 0px;
+            border: 1px solid var(--card-border);
+            box-shadow: inset 0 0 10px rgba(0, 255, 204, 0.1);
+            position: relative;
+        }
+
+        .card::before {
+            content: ":: SECURE_NODE //";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: var(--bg-color);
+            padding: 0 5px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px var(--text-secondary);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: var(--title-color);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            border-bottom: 1px dashed var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--title-color);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background: var(--card-bg);
+            backdrop-filter: var(--panel-blur);
+            -webkit-backdrop-filter: var(--panel-blur);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            border-top: 2px dashed var(--card-border);
+            position: relative;
+            z-index: 1;
+        }
+
+        footer p {
+            color: var(--title-color);
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 0 0 5px var(--text-secondary);
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+            color: var(--card-border);
+        }
+
+        /* Estructura bilingüe */
+        [lang="en"] .lang-es,
+        [lang="es"] .lang-en {
+            display: none;
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-terminal"></i> <span class="lang-es">Cyber_Net</span><span class="lang-en">Cyber_Net</span>
+        </div>
+        <div class="controls">
+            <button class="btn-control" id="langToggle">
+                <i class="fa-solid fa-code"></i>
+                <span class="lang-es">LANG: EN</span>
+                <span class="lang-en">LANG: ES</span>
+            </button>
+            
+            <button class="btn-control" id="themeToggle">
+                <i class="fa-solid fa-circle-half-stroke"></i>
+                <span class="lang-es">MATRIX_LIGHT</span>
+                <span class="lang-en">MATRIX_DARK</span>
+            </button>
+
+            <a href="https://x.com/DiegoVegaTec" target="_blank" class="btn-control btn-x" style="text-decoration: none;">
+                <i class="fa-brands fa-x-twitter"></i>
+                <span>CONNECT</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1 class="lang-es">// PROTOCOLOS_CIBERSEGURIDAD_2026</h1>
+            <h1 class="lang-en">// CYBERSECURITY_PROTOCOLS_2026</h1>
+            <p class="lang-es">Sistemas comprometidos a diario. Protege tu huella digital y blinda tus datos en la red con los siguientes comandos esenciales de defensa.</p>
+            <p class="lang-en">Systems compromised daily. Safeguard your digital footprint and armor your net-data using the following essential defense commands.</p>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <i class="fa-solid fa-key"></i>
+                <h3 class="lang-es">01 / CRYPTO & MFA</h3>
+                <h3 class="lang-en">01 / CRYPTO & MFA</h3>
+                <p class="lang-es">Implementa contraseñas complejas no repetitivas administradas mediante bóvedas cifradas. Despliega obligatoriamente la Autenticación de Múltiples Factores (MFA).</p>
+                <p class="lang-en">Deploy complex, non-repetitive credentials via encrypted vaults. Enforce Multi-Factor Authentication (MFA) across all vectors.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-fish-lines"></i>
+                <h3 class="lang-es">02 / ANTI-PHISHING</h3>
+                <h3 class="lang-en">02 / ANTI-PHISHING</h3>
+                <p class="lang-es">Deniega accesos a hipervínculos sospechosos y cargas útiles (archivos) de fuentes desconocidas. Realiza auditoría de remitentes cruzada.</p>
+                <p class="lang-en">Deny access to suspicious hyperlinks and raw payloads from untrusted nodes. Always cross-verify sender identities.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-wrench"></i>
+                <h3 class="lang-es">03 / PATCH_MANAGEMENT</h3>
+                <h3 class="lang-en">03 / PATCH_MANAGEMENT</h3>
+                <p class="lang-es">Ejecuta actualizaciones críticas del kernel y aplicaciones de inmediato. Los parches de día cero neutralizan exploits activos en la red.</p>
+                <p class="lang-en">Execute system core and software updates immediately. Zero-day patches mitigate active exploits roaming the net.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3 class="lang-es">04 / WI-FI_SHIELD</h3>
+                <h3 class="lang-en">04 / WI-FI_SHIELD</h3>
+                <p class="lang-es">Evita el tráfico de datos confidenciales o bancarios a través de redes inalámbricas públicas. Mitiga la intercepción utilizando túneles VPN cifrados.</p>
+                <p class="lang-en">Isolate banking and sensitive traffic from open public Wi-Fi. Minimize intercept threats using encrypted VPN tunneling.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-server"></i>
+                <h3 class="lang-es">05 / DATA_BACKUP</h3>
+                <h3 class="lang-en">05 / DATA_BACKUP</h3>
+                <p class="lang-es">Sincroniza respaldos periódicos fuera de línea o en nubes con redundancia encriptada. Neutraliza de forma efectiva secuestros por Ransomware.</p>
+                <p class="lang-en">Sync periodic backups offline or to zero-knowledge clouds. Neutralize operational paralysis triggered by Ransomware vectors.</p>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-terminal"></i>
+                <h3 class="lang-es">06 / PRIVILEGE_ZERO</h3>
+                <h3 class="lang-en">06 / PRIVILEGE_ZERO</h3>
+                <p class="lang-es">Opera tus entornos diarios bajo perfiles de usuario limitado. Concede credenciales de Root/Administrador únicamente cuando sea estrictamente requerido.</p>
+                <p class="lang-en">Execute daily tasks under restricted non-root profiles. Elevate privileges to Root/Admin strictly when requested.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p class="lang-es">SYS_STATUS: ACTIVE // Creado por <a href="https://x.com/DiegoVegaTec" target="_blank">@DiegoVegaTec</a> &copy; 2026</p>
+        <p class="lang-en">SYS_STATUS: ACTIVE // Created by <a href="https://x.com/DiegoVegaTec" target="_blank">@DiegoVegaTec</a> &copy; 2026</p>
+    </footer>
+
+    <script>
+        // Interruptor del modo Cyber-Claro / Cyber-Oscuro
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeToggle.innerHTML = '<i class="fa-solid fa-circle-half-stroke"></i> <span class="lang-es">MATRIX_DARK</span><span class="lang-en">MATRIX_DARK</span>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fa-solid fa-circle-half-stroke"></i> <span class="lang-es">MATRIX_LIGHT</span><span class="lang-en">MATRIX_LIGHT</span>';
+            }
+        });
+
+        // Alternancia de idiomas
+        const langToggle = document.getElementById('langToggle');
+        let currentLang = 'es';
+
+        langToggle.addEventListener('click', () => {
+            if (currentLang === 'es') {
+                currentLang = 'en';
+                langToggle.innerHTML = '<i class="fa-solid fa-code"></i> <span>LANG: ES</span>';
+            } else {
+                currentLang = 'es';
+                langToggle.innerHTML = '<i class="fa-solid fa-code"></i> <span>LANG: EN</span>';
+            }
+            
+            const esElements = document.querySelectorAll('.lang-es');
+            const enElements = document.querySelectorAll('.lang-en');
+            
+            if (currentLang === 'en') {
+                esElements.forEach(el => el.style.display = 'none');
+                enElements.forEach(el => el.style.display = 'inline-block');
+                document.querySelectorAll('h1.lang-en, p.lang-en, h3.lang-en').forEach(el => el.style.display = 'block');
+            } else {
+                enElements.forEach(el => el.style.display = 'none');
+                esElements.forEach(el => el.style.display = 'inline-block');
+                document.querySelectorAll('h1.lang-es, p.lang-es, h3.lang-es').forEach(el => el.style.display = 'block');
+            }
+        });
+
+        // Inicialización
+        document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'none');
+    </script>
+</body>
+</html>
